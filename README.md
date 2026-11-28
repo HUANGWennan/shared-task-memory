@@ -7,6 +7,10 @@
 
 A Python gateway for the open-source MCP Memory server. MCP clients on the same machine can use one local knowledge graph for preferences, decisions, and task checkpoints. Searches return up to three previews by default. Opening a task returns its latest checkpoint, with full history available on request.
 
+## Restricted MCP endpoint
+
+Use `python3 shared_memory_mcp.py --read-only` for a client that only needs `search` and `open`. Omit `--read-only` to allow `remember`. Both modes use `MEMORY_FILE_PATH`. To connect a remote client, configure your own authenticated MCP transport and launch this command as its stdio backend. Keep the memory file and transport credentials outside the repository.
+
 ## Setup
 
 Install Python 3.9+ and Node.js 24+ and make both available on your PATH. From the repository directory, run:
@@ -33,6 +37,10 @@ Use `open --history` to see earlier task checkpoints. Store real memory files ou
 ## 中文
 
 为开源 MCP Memory 服务提供 Python 网关。同一台电脑上的多个 MCP 客户端可共用本地知识图谱，保存偏好、决策和任务检查点。搜索默认返回最多三条预览；打开任务时先看最新检查点，也可查完整历史。
+
+### 受限 MCP 接口
+
+只需检索时，使用 `python3 shared_memory_mcp.py --read-only`，它只提供 `search` 和 `open`。省略 `--read-only` 可同时使用 `remember`。两种模式都读取 `MEMORY_FILE_PATH`。需要接入远端客户端时，请自行配置带鉴权的 MCP 传输，并将此命令用作 stdio 后端。实际记忆文件和连接凭据单独保管。
 
 ### 安装与使用
 
